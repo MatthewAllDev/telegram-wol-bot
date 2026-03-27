@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    volumes:
+      - ./data:/data
+      - ./logs:/logs
+    restart: unless-stopped
+    network_mode: "host"
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
